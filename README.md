@@ -1,6 +1,6 @@
-# gyron.org
+# gyrons.org
 
-Source for gyron.org: subspace kinetics for the curious.
+Source for gyrons.org: subspace kinetics for the curious.
 
 - Pages are plain HTML at the root; shared style and script live in `assets/`.
 - To change the menu, edit `NAV` at the top of `assets/site.js`.
