@@ -103,3 +103,15 @@ dt{font-weight:700;font-size:19px}dd{margin:4px 0 0;font-size:16px;color:var(--m
  .paper{grid-template-columns:minmax(0,1fr)}.num{font-size:26px}.acts{flex-direction:row;flex-wrap:wrap;align-items:center}}
 @media(max-width:600px){body{font-size:16px}.ph p{font-size:17px}}
 .sim{display:block;width:100%;height:auto;aspect-ratio:1800/588;border-radius:14px;background:#fff;margin-top:18px}
+/* reference tables */
+.tw{margin-top:22px;background:var(--bg);border-radius:16px;padding:6px 20px 14px;overflow-x:auto}
+.soft .tw{background:var(--bg)}
+table.t{width:100%;border-collapse:collapse;font-size:16px}
+.t th{font:700 14px "Space Grotesk",sans-serif;text-align:left;color:var(--mute);padding:14px 12px 8px;border-bottom:2px solid var(--line)}
+.t td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.t tr.sec td{font:700 15px "Space Grotesk",sans-serif;color:var(--cor);padding-top:20px;border-bottom:0}
+.t td.sym{white-space:nowrap;color:var(--hi)}
+.t td:first-child{font-weight:600}
+.tnote{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:700px){.t thead{display:none}.t tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.t td{border:0;padding:3px 0}
+ .t td[data-l]::before{content:attr(data-l);display:block;font:700 12px "Space Grotesk",sans-serif;color:var(--mute)}.t tr.sec{border:0}.t td.sym{white-space:normal}}
