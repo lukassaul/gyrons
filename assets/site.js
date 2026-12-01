@@ -42,7 +42,7 @@ const VIZ={
    if(W>420){x.fillStyle='rgba(255,255,255,.9)';x.font='500 13px "Space Grotesk",sans-serif';x.textAlign='center';x.fillText('core ↺',cx-d,cy+m*.2);x.fillText('core ↻',cx+d,cy+m*.2)}
    if(mouse)mouse.life=Math.max(0,mouse.life-dt*.0006)}}},
  light(){return{draw(x,W,H,t){x.lineCap='round';const gap=Math.max(14,W/26),rows=Math.max(1,Math.floor(H/gap)-1),cols=Math.floor(W/gap),ox=(W-(cols-1)*gap)/2,oy=(H-(rows-1)*gap)/2,cxp=((t*.09)%(W+200))-100;
-  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const X=ox+i*gap,Y=oy+j*gap,env=Math.exp(-((X-cxp)/(W*.16))**2);dash(x,X,Y,-Math.PI/2+env*Math.sin((X-cxp)*.09)*1.1,gap*.32,env>.3?COR:'rgba(255,255,255,.75)',2)}
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const X=ox+i*gap,Y=oy+j*gap,env=Math.exp(-(((X-cxp)/(W*.16))**2));dash(x,X,Y,-Math.PI/2+env*Math.sin((X-cxp)*.09)*1.1,gap*.32,env>.3?COR:'rgba(255,255,255,.75)',2)}
   x.fillStyle='rgba(255,255,255,.85)';x.font='500 12px "Space Grotesk",sans-serif';x.textAlign='left';x.fillText('direction of travel →',12,H-10)}}},
  ring(){const TP=[];for(let i=0;i<260;i++)TP.push({th:Math.random()*6.28,ph:Math.random()*6.28});
   return{draw(x,W,H,t){const R=Math.min(W*.32,H*.62),r=R*.38,cx=W/2,cy=H/2,tl=.42,pts=[];
