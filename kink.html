@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do You See the Light? · gyrons.org</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful physics-lab explainer, calm and exact
+   IDEA: Tsien's 1972 AJP plates, brought to life — a field-line plot that moves
+   PICTURE: the live canvas, lines drawn in ink, the radiation kink in signal red
+   COLOUR and TYPE: white / deep slate night, ink lines, red #e3120b for radiation, slate #2e6f8e for the charge; Source Serif 4 + Inter
+   LAYOUT: modest title, big canvas, controls beside (below on narrow), short method notes under */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e6ecef);--mut:light-dark(#5b6670,#93a3ad);--line:light-dark(#121212,#e6ecef);--rad:light-dark(#e3120b,#ff5a4a);--q:light-dark(#2e6f8e,#6fb7d8);--panel:light-dark(#e3ecf0,#172429);--rule:light-dark(#d4dde2,#24343b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(28px,4vw,44px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--mut);margin:0;max-width:70ch}
+.tab{display:inline-block;background:var(--rad);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;margin-bottom:14px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-top:20px}
+.fig{position:relative;min-height:360px;height:min(68vh,680px);background:var(--bg);border:1px solid var(--rule);touch-action:none}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:12px;top:10px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;pointer-events:none;background:color-mix(in srgb,var(--bg) 80%,transparent);padding:2px 6px}
+.hint{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--mut);pointer-events:none}
+.ctl{background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:14px;align-self:start}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.seg2{grid-template-columns:repeat(2,1fr)}
+.seg button,.btns button{min-height:44px;font:500 15px Inter,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--q);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:500}
+label span{float:right;font-variant-numeric:tabular-nums;color:var(--mut);font-weight:400}
+input[type=range]{width:100%;height:32px;accent-color:var(--rad)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:32px}
+.chk input{width:20px;height:20px;accent-color:var(--rad)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;border-top:1px solid var(--rule);padding-top:22px}
+.notes h2{font:600 20px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.notes p{margin:0 0 10px;max-width:68ch}
+.eq{overflow-x:auto;margin:6px 0 12px}
+a{color:var(--q);text-underline-offset:2px}
+.back{display:inline-block;font-size:14px;margin:0 0 12px 14px}
+.key{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.fig{height:62vh}}
+@media(prefers-reduced-motion:reduce){.tab{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<div class="tab">After R. Y. Tsien, Am. J. Phys. 40, 46 (1972)</div><a class="back" href="visualizations.html">← gyrons.org visualizations</a>
+<h1>Do you see the light?</h1>
+<p class="lede" style="color:var(--ink);font-size:18px;margin-bottom:6px">When a charge accelerates, its field lines kink, and the kink <em>is</em> the light.</p>
+<p class="lede">The field outside a sphere expanding at the speed of light still points at where the charge <em>would</em> have been. Inside, it has caught up. The red band joining the two regions is the radiation pulse. Drag in 3D to rotate.</p>
+
+<div class="main">
+  <div class="fig" id="fig"><canvas id="cv"></canvas><div class="hud" id="hud"></div><div class="hint" id="hint"></div></div>
+  <div class="ctl">
+    <div><label>Motion</label><div class="seg" id="mode">
+      <button data-v="start" aria-pressed="true">Start</button><button data-v="stop" aria-pressed="false">Stop</button><button data-v="osc" aria-pressed="false">Oscillate</button></div></div>
+    <div><label>View</label><div class="seg seg2" id="view">
+      <button data-v="2d" aria-pressed="true">2D slice</button><button data-v="3d" aria-pressed="false">3D</button></div></div>
+    <label for="beta">Final speed β = v/c <span id="betaV"></span></label><input id="beta" type="range" min="0.02" max="0.95" step="0.01" value="0.2">
+    <label for="tau">Acceleration time τ (period ⁄ 2 when oscillating) <span id="tauV"></span></label><input id="tau" type="range" min="0.1" max="3" step="0.05" value="0.6">
+    <label for="n">Field lines <span id="nV"></span></label><input id="n" type="range" min="8" max="48" step="2" value="24">
+    <label for="spd">Playback speed <span id="spdV"></span></label><input id="spd" type="range" min="0.1" max="3" step="0.1" value="1">
+    <label for="time">Time t (units where c = 1) <span id="timeV"></span></label><input id="time" type="range" min="0" max="20" step="0.01" value="0">
+    <div class="chk"><input type="checkbox" id="shells" checked><label for="shells" style="font-weight:400">Show light-sphere shells</label></div>
+    <div class="btns"><button id="play">Pause</button><button id="reset">Restart</button></div>
+  </div>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap notes">
+  <div><h2>How each line is traced</h2>
+  <p>Treat each field line as a ray the charge sends out at a fixed rest-frame angle \(\theta_0\). A piece of the line sent at time \(t_e\) leaves from the charge's position \(x(t_e)\) and moves outward at \(c\). Its direction is aberrated by the speed the charge had at that moment:</p>
+  <div class="eq">\[\cos\psi=\frac{\cos\theta_0+\beta(t_e)}{1+\beta(t_e)\cos\theta_0},\qquad \mathbf r = x(t_e)\,\hat{\mathbf x} + c\,(t-t_e)\,\hat{\mathbf n}(\psi)\]</div>
+  <p>For steady motion this puts every line on a straight path from the charge's present position, bunched toward the plane perpendicular to the motion (\(\tan\psi=\gamma\tan\theta_0\)). This is the familiar contracted Coulomb field.</p></div>
+  <div><h2>Reading the kink</h2>
+  <p>Gauss's law ties the line at angle \(\theta\) outside the shell to the matching line inside it. The joining segment runs almost sideways, so the field there is mostly transverse and falls off as \(1/r\), not \(1/r^2\):</p>
+  <div class="eq">\[\frac{E_\perp}{E_r}=\frac{a\,r\sin\theta}{c^2}\;\Rightarrow\;E_\perp=\frac{q\,a\sin\theta}{4\pi\varepsilon_0 c^2 r}\]</div>
+  <p>Square that field and add it up over a sphere, and you get the total power radiated, the <strong>Larmor formula</strong> (Larmor, 1897). J. J. Thomson derived it from this same kink argument in 1907:</p>
+  <div class="eq">\[P=\frac{q^2a^2}{6\pi\varepsilon_0 c^3}\]</div>
+  <p>More: <a href="https://resources.wolframcloud.com/FormulaRepository/resources/Larmor-Power">Wolfram Formula Repository</a> · <a href="https://en.wikipedia.org/wiki/Larmor_formula">Wikipedia</a> · <a href="https://farside.ph.utexas.edu/teaching/jk1/lectures/node156.html">Fitzpatrick's lecture notes</a></p>
+  <p><span class="key" style="background:var(--rad)"></span>Red marks line segments sent out while the charge was accelerating. A short, sharp τ gives a thin, strong pulse, and Oscillate gives dipole-like waves. As β grows, the pulse beams forward. The 3D view sweeps the same lines around the axis of motion, since the field is axially symmetric.</p></div>
+  <div><h2>The same picture inside an atom</h2>
+  <p>When an electron moves from a higher energy level to a lower one, it is briefly in a mix of the two states. Its charge cloud then sloshes back and forth at the frequency \(\nu=(E_2-E_1)/h\), which is an oscillating dipole, like the Oscillate mode here. The light it gives off has the dipole's \(\sin^2\theta\) pattern: brightest perpendicular to the motion and dark along it, just as in the kinks above.</p>
+  <p>Classical physics stops short in one place. It would let the atom radiate any amount of energy, smoothly. Instead the whole wave carries off exactly one quantum, \(h\nu\).</p></div>
+  <div><h2>Running it backwards: Einstein's photoelectric effect</h2>
+  <p>Absorption is the reverse: a passing kink shakes a bound electron. If light were only the classical wave, a bright enough beam of any colour would eventually knock electrons loose. In 1905 Einstein explained why it doesn't. Light arrives in quanta, and one quantum frees one electron, with</p>
+  <div class="eq">\[K_{\max}=h\nu-\phi\]</div>
+  <p>where \(\phi\) is the material's work function. Below the threshold frequency \(\nu_0=\phi/h\), no electrons come out however bright the light. The kinked field lines give the shape and direction of the light, and quantum theory says it comes in whole quanta. That work won Einstein the 1921 Nobel Prize.</p></div>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('cv'),fig=$('fig'),ctx=cv.getContext('2d');
+const S={mode:'start',beta:.2,tau:.6,n:24,spd:1,t:0,play:true,view:'2d',shells:true,yaw:.7,pitch:.35};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)S.spd=.4;
+
+function mot(te){
+  const b=S.beta,T=S.tau;
+  if(S.mode==='start'){ if(te<0)return[0,0,0]; const a=b/T;
+    if(te<T)return[.5*a*te*te,a*te,1]; return[.5*b*T+b*(te-T),b,0]; }
+  if(S.mode==='stop'){ if(te<0)return[b*te,b,0]; const a=b/T;
+    if(te<T)return[b*te-.5*a*te*te,b-a*te,1]; return[.5*b*T,0,0]; }
+  const w=Math.PI/T; if(te<0)return[0,0,0];
+  return[b/w*(1-Math.cos(w*te)),b*Math.sin(w*te),Math.abs(Math.cos(w*te))];
+}
+function tEnd(){return S.mode==='osc'?24:16+S.tau}
+
+let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=fig.clientWidth;H=fig.clientHeight;cv.width=W*dpr;cv.height=H*dpr;}
+const ro=new ResizeObserver(()=>{size();draw()});ro.observe(fig);
+
+function trace(t,c0,s0,R,N){
+  const pts=new Float32Array((N+1)*3),dt=R/N;
+  for(let i=0;i<=N;i++){const d=i*dt,[x,b,w]=mot(t-d),g=1+b*c0;
+    pts[i*3]=x+d*(c0+b)/g;pts[i*3+1]=d*s0*Math.sqrt(1-b*b)/g;pts[i*3+2]=w;}
+  return pts;
+}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function draw(){
+  if(!W)return;
+  const col={line:css('--line'),rad:css('--rad'),q:css('--q'),mut:css('--mut')};
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const t=S.t,sc=Math.min(W,H)/18,cx=W/2-(S.mode==='start'?W*.12:S.mode==='stop'?-W*.05:0),cy=H/2;
+  const R=Math.hypot(W,H)/sc+4,N=S.view==='3d'?360:700;
+  const [qx]=mot(t);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  if(S.view==='2d'){
+    const P=(x,y)=>[cx+x*sc,cy-y*sc];
+    if(S.shells&&S.mode!=='osc'){
+      ctx.setLineDash([4,6]);ctx.strokeStyle=col.mut;ctx.globalAlpha=.6;ctx.lineWidth=1;
+      const o=mot(0)[0],i=mot(S.tau)[0];
+      ctx.beginPath();ctx.arc(cx+o*sc,cy,Math.max(t,0)*sc,0,7);ctx.stroke();
+      if(t>S.tau){ctx.beginPath();ctx.arc(cx+i*sc,cy,(t-S.tau)*sc,0,7);ctx.stroke();}
+      ctx.setLineDash([]);ctx.globalAlpha=1;
+    }
+    for(let k=0;k<S.n;k++){
+      const th=(k+.5)*2*Math.PI/S.n,p=trace(t,Math.cos(th),Math.sin(th),R,N);
+      ctx.strokeStyle=col.line;ctx.globalAlpha=.85;ctx.lineWidth=1.3;ctx.beginPath();
+      for(let i=0;i<=N;i++){const [X,Y]=P(p[i*3],p[i*3+1]);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}
+      ctx.stroke();
+      ctx.strokeStyle=col.rad;ctx.globalAlpha=1;ctx.lineWidth=2.6;ctx.beginPath();
+      for(let i=1;i<=N;i++){const w=p[i*3+2];if(w>.35){const [a,b]=P(p[i*3-3],p[i*3-2]),[c,d]=P(p[i*3],p[i*3+1]);ctx.globalAlpha=1;ctx.moveTo(a,b);ctx.lineTo(c,d);}}
+      ctx.stroke();
+    }
+    ctx.globalAlpha=1;ctx.fillStyle=col.q;ctx.beginPath();ctx.arc(cx+qx*sc,cy,6,0,7);ctx.fill();
+  }else{
+    const D=60,cyw=Math.cos(S.yaw),syw=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch);
+    const proj=(x,y,z)=>{const x1=x*cyw+z*syw,z1=-x*syw+z*cyw,y2=y*cp-z1*sp,z2=y*sp+z1*cp,f=D/(D-z2);return[cx+x1*sc*f,cy-y2*sc*f,z2];};
+    // axis
+    ctx.strokeStyle=col.mut;ctx.globalAlpha=.5;ctx.lineWidth=1;ctx.setLineDash([3,5]);
+    let a=proj(-R,0,0),b=proj(R,0,0);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);
+    const nh=Math.max(4,S.n/2|0),M=8,lines=[];
+    for(let k=0;k<nh;k++){const th=(k+.5)*Math.PI/nh,p=trace(t,Math.cos(th),Math.sin(th),R,N);
+      for(let j=0;j<M;j++){const ph=j*2*Math.PI/M,c=Math.cos(ph),s=Math.sin(ph);
+        const sp2=new Float32Array((N+1)*3);let zs=0;
+        for(let i=0;i<=N;i++){const r=proj(p[i*3],p[i*3+1]*c,p[i*3+1]*s);sp2[i*3]=r[0];sp2[i*3+1]=r[1];sp2[i*3+2]=p[i*3+2];zs+=r[2];}
+        lines.push({sp2,z:zs/(N+1)});}}
+    lines.sort((u,v)=>u.z-v.z);
+    const zmin=lines[0].z,zmax=lines[lines.length-1].z||1;
+    for(const L of lines){const al=.18+.72*(L.z-zmin)/((zmax-zmin)||1),q=L.sp2;
+      ctx.strokeStyle=col.line;ctx.globalAlpha=al;ctx.lineWidth=1;ctx.beginPath();
+      for(let i=0;i<=N;i++)i?ctx.lineTo(q[i*3],q[i*3+1]):ctx.moveTo(q[0],q[1]);ctx.stroke();
+      ctx.strokeStyle=col.rad;ctx.globalAlpha=Math.min(1,al+.15);ctx.lineWidth=2.2;ctx.beginPath();
+      for(let i=1;i<=N;i++)if(q[i*3+2]>.35){ctx.moveTo(q[i*3-3],q[i*3-2]);ctx.lineTo(q[i*3],q[i*3+1]);}ctx.stroke();}
+    const c=proj(qx,0,0);ctx.globalAlpha=1;ctx.fillStyle=col.q;ctx.beginPath();ctx.arc(c[0],c[1],6,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  const [,bt]=mot(t);
+  $('hud').textContent=`t = ${t.toFixed(2)}   β = ${bt.toFixed(3)}   γ = ${(1/Math.sqrt(1-bt*bt)).toFixed(3)}`;
+  $('hint').textContent=S.view==='3d'?'Drag to rotate':'';
+  $('time').max=tEnd();$('time').value=t;$('timeV').textContent=t.toFixed(2);
+}
+
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(S.play){S.t+=dt*S.spd*2;if(S.t>tEnd())S.t=0;}
+  draw();requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+function seg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  S[key]=b.dataset.v;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);if(key==='mode')S.t=0;
+  $('beta').previousElementSibling.firstChild.textContent=S.mode==='stop'?'Initial speed β = v/c ':S.mode==='osc'?'Peak speed β = v/c ':'Final speed β = v/c ';});}
+seg('mode','mode');seg('view','view');
+function rng(id,key,fmt){const el=$(id),f=()=>{S[key]=+el.value;$(id+'V').textContent=fmt(S[key]);};el.addEventListener('input',f);f();}
+rng('beta','beta',v=>v.toFixed(2));rng('tau','tau',v=>v.toFixed(2));rng('n','n',v=>v);rng('spd','spd',v=>v.toFixed(1)+'×');
+$('time').addEventListener('input',e=>{S.t=+e.target.value;S.play=false;$('play').textContent='Play';});
+$('shells').addEventListener('change',e=>S.shells=e.target.checked);
+$('play').addEventListener('click',()=>{S.play=!S.play;$('play').textContent=S.play?'Pause':'Play';});
+$('reset').addEventListener('click',()=>{S.t=0;S.play=true;$('play').textContent='Pause';});
+let drag=null;
+fig.addEventListener('pointerdown',e=>{if(S.view!=='3d')return;drag=[e.clientX,e.clientY,S.yaw,S.pitch];fig.setPointerCapture(e.pointerId);});
+fig.addEventListener('pointermove',e=>{if(!drag)return;S.yaw=drag[2]+(e.clientX-drag[0])*.008;S.pitch=Math.max(-1.4,Math.min(1.4,drag[3]+(e.clientY-drag[1])*.008));});
+fig.addEventListener('pointerup',()=>drag=null);
+}
+</script>
+</body>
+</html>
