@@ -1,6 +1,6 @@
 {
 /* ---- shared menu and footer: edit NAV to change the menu on every page ---- */
-const NAV=[["research.html","Research opportunities"],["visualizations.html","Visualizations"],["papers.html","Papers"],["ai.html","AI assisted"],["predictions.html","Predictions"],["outreach.html","Outreach"],["classroom.html","Classroom"]];
+const NAV=[["visualizations.html","Visualizations"],["papers.html","Papers"],["ai.html","AI assisted"],["predictions.html","Predictions"],["outreach.html","Outreach"],["classroom.html","Classroom"]];
 const here=(location.pathname.split('/').pop()||'index.html');
 const logo='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M16 6 L16 26" stroke="#ff5b3a" stroke-width="3" stroke-linecap="round" transform="rotate(28 16 16)"/><circle cx="16" cy="16" r="3" fill="#fff"/></svg>';
 const hd=document.createElement('header');hd.className='top';
