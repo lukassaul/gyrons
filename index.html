@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyron · Subspace Kinetics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: curious, generous, honest about being a toy model; a public-science magazine, not a journal.
+   IDEA: a field guide to an invisible fluid — every section shows the thing moving.
+   PICTURE: a live clinon seen edge-on: a swarm of spinning gyrons circulating round two vortex cores.
+   COLOUR and TYPE: cobalt field (dominant), white paper (support), coral (sharp accent); Space Grotesk titles, Source Serif body.
+   LAYOUT: full-bleed cobalt hero with the swarm, then alternating paper/cobalt bands; papers as a reading list; memorial last. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0a0e2a);--ink:light-dark(#0d1020,#eceefb);--mute:light-dark(#4a5070,#a6acd0);
+ --cob:light-dark(#2340d8,#18298f);--cobd:light-dark(#1a31ad,#0f1c6b);--soft:light-dark(#eef1ff,#121845);
+ --line:light-dark(#d7dcf5,#262e66);--cor:#ff5b3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,.lab,.btn,.tag{font-family:"Space Grotesk",system-ui,sans-serif}
+h1,h2{line-height:1.05;text-wrap:balance;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:21px;margin:0 0 .35em;line-height:1.2}
+p{margin:0 0 1em;max-width:66ch}a{color:inherit;text-decoration-color:var(--cor);text-underline-offset:3px}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scroll{overflow-x:auto}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--cobd);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.brand{font:700 20px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+.brand svg{width:26px;height:26px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;font-size:15px}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+/* hero */
+.hero{background:var(--cob);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#e3e8ff;font-size:18px}
+.hero .fig{min-height:clamp(340px,44vw,520px);border-radius:18px;overflow:hidden;background:var(--cobd)}
+.cap{font:500 14px "Space Grotesk",sans-serif;color:#cdd5ff;margin-top:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;background:#fff;color:#1a31ad}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.btn:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+/* idea */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:28px}
+.card{background:var(--soft);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .fig{min-height:220px;background:var(--cobd)}
+.card .tx{padding:20px 22px 22px}.card p{font-size:16px;margin:0}
+.lab{font-size:13px;font-weight:700;color:var(--cor);margin-bottom:6px}
+.eq{background:var(--soft);border-radius:14px;padding:18px 22px;margin:28px 0 0;max-width:820px}
+.eq p{font-size:16px;margin:.4em 0 0}
+/* papers */
+.papers{background:var(--soft)}
+.plist{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.paper{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:start;background:var(--bg);border-radius:16px;padding:22px}
+.num{font:700 40px/1 "Space Grotesk",sans-serif;color:var(--cob)}
+:root[data-theme=dark] .num{color:#8ea0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .num{color:#8ea0ff}}
+.paper p{font-size:16px;margin:.3em 0 0}.paper .who{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.acts{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.acts a,.acts span.na{font:700 14px "Space Grotesk",sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:var(--cob);color:#fff;text-decoration:none;white-space:nowrap}
+.acts span.na{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+.threads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.threads div{border-top:2px solid var(--line);padding-top:12px}.threads p{font-size:16px}
+/* glossary */
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px 32px;margin:28px 0 0}
+dt{font:700 19px "Space Grotesk",sans-serif}dd{margin:4px 0 0;font-size:16px;color:var(--mute)}
+dd i{color:var(--ink)}
+/* people */
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px;margin-top:26px}
+.pp{background:var(--soft);border-radius:16px;padding:20px}.pp p{font-size:16px;margin:.3em 0 0}
+.pp .role{font:500 14px "Space Grotesk",sans-serif;color:var(--mute)}
+/* memorial */
+.mem{background:var(--cobd);color:#fff}
+.mem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.mem p{color:#dfe4ff}.mem .fig{min-height:260px}
+.mem blockquote{margin:0 0 1em;font-style:italic;font-size:20px;line-height:1.45;color:#fff;max-width:40ch}
+footer{background:#070a1f;color:#a6acd0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.m{font-style:italic;white-space:nowrap}
+@media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.card{flex-direction:row}.card .fig{flex:0 0 40%;min-height:200px}}
+@media(max-width:760px){.hero .wrap,.mem .wrap{grid-template-columns:minmax(0,1fr)}.threads{grid-template-columns:minmax(0,1fr)}
+ .paper{grid-template-columns:minmax(0,1fr)}.num{font-size:28px}.acts{flex-direction:row;flex-wrap:wrap;align-items:center}}
+@media(max-width:600px){.card{flex-direction:column}.card .fig{flex:none;min-height:200px}body{font-size:16px}.hero p{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#top" aria-label="gyron.org home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M16 6 L16 26" stroke="#ff5b3a" stroke-width="3" stroke-linecap="round" transform="rotate(28 16 16)"/><circle cx="16" cy="16" r="3" fill="#fff"/></svg>gyron.org</a>
+ <nav class="scroll" aria-label="Sections"><a href="#idea">The idea</a><a href="#papers">Papers</a><a href="#words">Words</a><a href="#people">People</a><a href="#meno">Frank Meno</a></nav>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="wrap">
+ <div>
+  <h1>Is empty space a fluid of tiny spinning tops?</h1>
+  <p>Subspace kinetics is a research programme that takes an old, bold idea seriously. Suppose the vacuum is not empty. Suppose it is a fine fluid of spinning bodies, which we call <em>gyrons</em>. Could light, charge, mass and gravity all turn out to be ways that fluid moves?</p>
+  <p>This is an analogue model, a mechanical toy. It is not established physics. We build it carefully and test it honestly, and this site shares that work with anyone curious.</p>
+  <div class="btns"><a class="btn" href="#papers">Read the papers</a><a class="btn o" href="#idea">The idea in pictures</a></div>
+ </div>
+ <div>
+  <div class="fig" id="heroFig"><canvas id="hero" aria-label="Animation: hundreds of small spinning gyrons swirl around two vortex cores, forming a ring vortex seen edge-on"></canvas></div>
+  <div class="cap">Live: a clinon seen edge-on. Each dash is a gyron spinning in place while the swarm circulates. Touch or move over it to stir the fluid.</div>
+ </div>
+</div></section>
+
+<section class="band" id="idea"><div class="wrap">
+ <h2>The idea, in three pictures</h2>
+ <p>Start with a crowd of gyrons, each spinning like a gyroscope and colliding with its neighbours. Watch the crowd from far enough away and it behaves like a fluid. What happens next is the whole research programme: the fluid's motions line up, one by one, with things physicists already know.</p>
+ <div class="trio">
+  <article class="card"><div class="fig"><canvas id="cLight" aria-label="Animation: a pulse travelling along a lattice of gyrons, each tilting as it passes"></canvas></div>
+   <div class="tx"><div class="lab">Light</div><h3>A travelling twist</h3><p>Tip one gyron and its neighbours feel it. The tilt passes down the line as a wave, and nothing moves forward but the twist. In this model, light is a ripple in the spin of the medium.</p></div></article>
+  <article class="card"><div class="fig"><canvas id="cRing" aria-label="Animation: a doughnut-shaped vortex ring with gyrons streaming around its tube"></canvas></div>
+   <div class="tx"><div class="lab">Particles</div><h3>A knot that keeps itself</h3><p>A smoke ring holds its shape as it flies. A vortex ring in the gyron fluid can trap its own wave and dig itself a pocket in the medium. We call this self-sustaining knot a <em>clinon</em>. It is our candidate for an electron.</p></div></article>
+  <article class="card"><div class="fig"><canvas id="cSwerve" aria-label="Animation: two spinning gyrons approach, touch, and veer sideways instead of bouncing straight back"></canvas></div>
+   <div class="tx"><div class="lab">Forces</div><h3>The swerve</h3><p>Two spinning tops that touch don't bounce straight back. They veer sideways, the way a gyroscope does when it's pushed. Lucretius called this sideways swerve the <em>clinamen</em>. Here it is the rule that shapes every force.</p></div></article>
+ </div>
+ <div class="eq">
+  <div class="lab">The old dictionary</div>
+  <p>Fluid motion has two basic ingredients: how the flow speeds up, and how it spins. The spin is measured by the vorticity, <span class="m"><b>ω</b> = ∇ × <b>u</b></span>. The pairing behind this work is that electric fields belong with acceleration in the medium and magnetic fields with its rotation. Maxwell's equations then read like the laws of a very special fluid.</p>
+ </div>
+</div></section>
+
+<section class="band papers" id="papers"><div class="wrap">
+ <h2>Papers</h2>
+ <p>The papers are written for physicists, but each one starts here with a plain account of what it tries to do.</p>
+ <ol class="plist" id="plist"></ol>
+ <div class="note">PDF links will be added as each manuscript is released.</div>
+ <h3 style="margin-top:40px">Open threads</h3>
+ <div class="threads">
+  <div><h3>Does the vacuum have a wind?</h3><p>If space is a medium, the Earth moves through it. One proposed test looks for tiny yearly or sidereal ripples in the rates of nuclear decay.</p></div>
+  <div><h3>Gyrons at galactic scale</h3><p>This one is speculative. Could new subspace mechanics inside supermassive black holes help explain active galaxies and how galaxies rotate?</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you'll meet</h2>
+ <p>A new picture needs a few new words. Here they are in plain language.</p>
+ <dl id="gloss"></dl>
+</div></section>
+
+<section class="band papers" id="people"><div class="wrap">
+ <h2>People</h2>
+ <p>Subspace kinetics is a small, open collaboration. If the questions here pull at you, get in touch.</p>
+ <div class="ppl" id="ppl"></div>
+</div></section>
+
+<section class="band mem" id="meno"><div class="wrap">
+ <div class="fig"><canvas id="cMeno" aria-label="A single slowly turning gyron"></canvas></div>
+ <div>
+  <div class="lab">In memory</div>
+  <h2>Frank M. Meno <span style="font-weight:500;opacity:.7">(d. 2010)</span></h2>
+  <blockquote>The electric field arises from acceleration in the aether; the magnetic field is rotation.</blockquote>
+  <p>Frank Meno was an independent theoretical physicist, born in Slovenia. He spent his life looking for a mechanical picture of nature in the line of Descartes, Newton, Euler and Maxwell. He coined the gyron, and his conversations started everything on this site. In his last years he was searching for exact equations of the electron. The clinon work is our attempt to answer that question.</p>
+  <p>His original papers are kept at <a href="https://gyrons.org/">gyrons.org</a>.</p>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap"><span>gyron.org · subspace kinetics</span><span>Dedicated to Frank M. Meno</span></div></footer>
+
+<script>
+{
+const PAPERS=[
+ {t:"A Gyron-Fluid Analogue of Fields and Particles",who:"Paper I",s:"Draft",
+  d:"This paper sets the stage. It builds a fluid out of colliding, spinning gyrons and shows that its large-scale motion can reproduce electromagnetism, with gravity and quantum-like behaviour coming from a tilt (inclination) of the spins.",links:[]},
+ {t:"Vortex Solitons in a Spin Fluid",who:"Paper II · clinons",s:"In progress",
+  d:"Can a knot in the fluid hold itself together? This paper looks for stable ring vortices that trap their own wave, so-called clinons, without tuning anything to match the electron. The longer-term aims are charge quantisation from balance alone (an answer to Millikan), pair production, and pions and quarks.",
+  links:[{h:"https://github.com/lukassaul/gyron-vortex-solitons",l:"Code & figures"}]},
+ {t:"A Conservative Force Between Gyrons",who:"Paper III",s:"In preparation",
+  d:"This paper replaces the hard collisions of Paper I with a smooth force, the choral force, plus gyroscopic contacts (the swerve). It then shows that this force alone produces a fluid with the remarkable properties of light. Gyrons behave in collisions the way their name suggests.",links:[]}
+];
+const GLOSS=[
+ ["Gyron","A tiny spinning body, the grain of the medium. It carries spin and a tilt, and it collides gyroscopically."],
+ ["Subspace","The fine-grained level beneath ordinary space, where the gyrons live and move."],
+ ["Clinon","From <i>inclination</i>. A ring vortex that traps a standing wave in a pocket it digs in the tilt field. Our candidate for a particle."],
+ ["Swerve · clinamen","The sideways kick of a gyroscopic contact. Lucretius used the word for atoms that swerve."],
+ ["Choral force","The soft, smooth force by which gyrons act on one another at a distance."],
+ ["Apeiron","Greek for <i>the boundless</i>. The still finer fluid in which gyrons are suspended."],
+ ["Elachistons","Greek for <i>the smallest</i>. The constituents of the apeiron."],
+ ["Analogue model","A mechanical system whose equations mirror real physics. It is a way to understand the physics, not a claim to have found the final truth."]
+];
+const PEOPLE=[
+ ["Lukas Saul","Physicist · Hefei University of Technology","Leads the gyron papers and simulations."],
+ ["Ohad","Collaborator","Explores whether subspace is a Fourier-like dual of ordinary space."],
+ ["Haralambos Marmanis","Influence","His fluid–Maxwell analogy is a cornerstone of this work."],
+ ["Frank M. Meno","Founder of the gyron idea","See the memorial below."]
+];
+document.getElementById('plist').innerHTML=PAPERS.map((p,i)=>`<li class="paper"><div class="num">${['I','II','III'][i]}</div><div><div class="who">${p.who} · <span class="tag">${p.s}</span></div><h3 style="margin-top:6px">${p.t}</h3><p>${p.d}</p></div><div class="acts">${p.links.map(l=>`<a href="${l.h}">${l.l}</a>`).join('')}<span class="na">PDF soon</span></div></li>`).join('');
+document.getElementById('gloss').innerHTML=GLOSS.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
+document.getElementById('ppl').innerHTML=PEOPLE.map(p=>`<div class="pp"><h3>${p[0]}</h3><div class="role">${p[1]}</div><p>${p[2]}</p></div>`).join('');
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COR='#ff5b3a';
+function setup(id,draw){const c=document.getElementById(id),x=c.getContext('2d');const st={c,x,W:0,H:0,t:0,vis:true};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);st.W=r.width;st.H=r.height;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);if(RM)draw(st,0)};
+ const ro=new ResizeObserver(rs);ro.observe(c);
+ const io=new IntersectionObserver(e=>{st.vis=e[0].isIntersecting});io.observe(c);
+ return st}
+function dash(x,X,Y,a,L,col,w){const dx=Math.cos(a)*L,dy=Math.sin(a)*L;x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(X-dx,Y-dy);x.lineTo(X+dx,Y+dy);x.stroke()}
+
+/* hero swarm: two counter-rotating cores = ring vortex cross-section */
+const H=setup('hero',drawHero);const P=[];let mouse=null;
+for(let i=0;i<340;i++)P.push({x:Math.random(),y:Math.random(),a:Math.random()*6.28});
+function vel(px,py,W,Hh){const cx=W/2,cy=Hh/2,d=Math.min(W,Hh)*.22,a2=(Math.min(W,Hh)*.07)**2;let u=0,v=0,om=0;
+ const cs=[[cx-d,cy,1],[cx+d,cy,-1]];if(mouse&&mouse.life>0)cs.push([mouse.x,mouse.y,mouse.s*mouse.life]);
+ for(const [X,Y,s] of cs){const dx=px-X,dy=py-Y,r2=dx*dx+dy*dy+a2,g=s*Math.min(W,Hh)*1.1;u+=-g*dy/r2;v+=g*dx/r2;om+=s*a2/(r2)}
+ return [u,v-Math.min(W,Hh)*.02,om]}
+function drawHero(s,dt){const {x,W,H:h}=s;if(!W)return;x.clearRect(0,0,W,h);
+ const cx=W/2,cy=h/2,d=Math.min(W,h)*.22;
+ for(const k of [[cx-d,1],[cx+d,-1]]){const g=x.createRadialGradient(k[0],cy,0,k[0],cy,Math.min(W,h)*.16);g.addColorStop(0,'rgba(255,91,58,.55)');g.addColorStop(1,'rgba(255,91,58,0)');x.fillStyle=g;x.beginPath();x.arc(k[0],cy,Math.min(W,h)*.16,0,7);x.fill()}
+ x.lineCap='round';
+ for(const p of P){const px=p.x*W,py=p.y*h;const [u,v,om]=vel(px,py,W,h);
+  p.x+=(u*dt*.016)/W+(Math.random()-.5)*.0006;p.y+=(v*dt*.016)/h+(Math.random()-.5)*.0006;
+  if(p.x<0)p.x+=1;if(p.x>1)p.x-=1;if(p.y<0)p.y+=1;if(p.y>1)p.y-=1;
+  p.a+=dt*.004*(1+Math.abs(om)*14)*(om>=0?1:-1);
+  const hot=Math.min(1,Math.abs(om)*3);
+  dash(x,px,py,p.a,4.5,hot>.35?`rgba(255,${Math.round(220-120*hot)},${Math.round(200-150*hot)},.95)`:'rgba(255,255,255,.85)',1.8)}
+ x.fillStyle='rgba(255,255,255,.9)';x.font='500 13px "Space Grotesk",sans-serif';x.textAlign='center';
+ if(W>420){x.fillText('core ↺',cx-d,cy+Math.min(W,h)*.2);x.fillText('core ↻',cx+d,cy+Math.min(W,h)*.2)}
+ if(mouse)mouse.life=Math.max(0,mouse.life-dt*.0006)}
+const hc=H.c;
+function stir(e){const r=hc.getBoundingClientRect();const nx=e.clientX-r.left,ny=e.clientY-r.top;const s=mouse&&nx<mouse.x?-1:1;mouse={x:nx,y:ny,s,life:1}}
+hc.addEventListener('pointermove',stir);hc.addEventListener('pointerdown',stir);
+
+/* light: spin wave packet on a lattice */
+const L=setup('cLight',drawLight);
+function drawLight(s){const {x,W,H:h,t}=s;if(!W)return;x.clearRect(0,0,W,h);x.lineCap='round';
+ const gap=Math.max(14,W/26),rows=Math.floor(h/gap)-1,cols=Math.floor(W/gap);const ox=(W-(cols-1)*gap)/2,oy=(h-(rows-1)*gap)/2;
+ const span=W+200,cxp=((t*.09)%span)-100;
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const X=ox+i*gap,Y=oy+j*gap;const env=Math.exp(-((X-cxp)/(W*.16))**2);
+  const tilt=env*Math.sin((X-cxp)*.09)*1.1;const a=-Math.PI/2+tilt;
+  dash(x,X,Y,a,gap*.32,env>.3?COR:'rgba(255,255,255,.75)',2)}
+ x.fillStyle='rgba(255,255,255,.85)';x.font='500 12px "Space Grotesk",sans-serif';x.textAlign='left';x.fillText('direction of travel →',12,h-10)}
+
+/* ring: torus with poloidal flow */
+const R=setup('cRing',drawRing);const TP=[];for(let i=0;i<260;i++)TP.push({th:Math.random()*6.28,ph:Math.random()*6.28});
+function drawRing(s){const {x,W,H:h,t}=s;if(!W)return;x.clearRect(0,0,W,h);
+ const Rr=Math.min(W*.32,h*.62),r=Rr*.38,cx=W/2,cy=h/2,tilt=.42;const pts=[];
+ for(const p of TP){const ph=p.ph+t*.0016,th=p.th+t*.00012;const rad=Rr+r*Math.cos(ph);
+  const X=rad*Math.cos(th),Z=rad*Math.sin(th),Yv=r*Math.sin(ph);
+  const sy=Yv*Math.cos(tilt)+Z*Math.sin(tilt)*.55,dep=Z*Math.cos(tilt)-Yv*Math.sin(tilt);
+  pts.push([cx+X,cy-sy,dep,ph+th])}
+ pts.sort((a,b)=>a[2]-b[2]);x.lineCap='round';
+ for(const q of pts){const f=.35+.65*((q[2]/(Rr+r))+1)/2;dash(x,q[0],q[1],q[3]*2,3.4,`rgba(255,255,255,${f.toFixed(2)})`,1.8)}
+ x.strokeStyle=COR;x.lineWidth=2;x.setLineDash([4,5]);x.beginPath();x.ellipse(cx,cy,Rr,Rr*Math.sin(tilt)*.55,0,0,7);x.stroke();x.setLineDash([])}
+
+/* swerve: two gyrons approach, touch, veer sideways */
+const S=setup('cSwerve',drawSwerve);
+function drawSwerve(s){const {x,W,H:h,t}=s;if(!W)return;x.clearRect(0,0,W,h);
+ const T=4200,ph=(t%T)/T,cx=W/2,cy=h/2,D=Math.min(W*.4,220),rad=Math.min(16,h*.08);
+ let a,b,trail=[];const pos=q=>q<.5?[[cx-D*(1-2*q)-rad,cy],[cx+D*(1-2*q)+rad,cy]]:[[cx-rad-(q-.5)*2*D*.55,cy-(q-.5)*2*D*.75],[cx+rad+(q-.5)*2*D*.55,cy+(q-.5)*2*D*.75]];
+ for(let k=0;k<=24;k++){const q=Math.max(0,ph-k*.012);trail.push(pos(q))}
+ [0,1].forEach(n=>{x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;x.beginPath();trail.forEach((p,i)=>i?x.lineTo(p[n][0],p[n][1]):x.moveTo(p[n][0],p[n][1]));x.stroke()});
+ [a,b]=pos(ph);
+ for(const [p,sg] of [[a,1],[b,-1]]){x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.arc(p[0],p[1],rad,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+  x.lineCap='round';dash(x,p[0],p[1],sg*t*.012,rad*.8,COR,3)}
+ if(Math.abs(ph-.5)<.04){x.fillStyle=COR;x.beginPath();x.arc(cx,cy,5,0,7);x.fill()}}
+
+/* memorial: one slow gyron */
+const M=setup('cMeno',drawMeno);
+function drawMeno(s){const {x,W,H:h,t}=s;if(!W)return;x.clearRect(0,0,W,h);const cx=W/2,cy=h/2,r=Math.min(W,h)*.32;
+ x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=1.5;for(let k=1;k<=3;k++){x.beginPath();x.arc(cx,cy,r*(.6+k*.25),0,7);x.stroke()}
+ x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(cx,cy,r*.6,0,7);x.stroke();x.lineCap='round';
+ dash(x,cx,cy,t*.0006,r*.5,COR,5);x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,6,0,7);x.fill()}
+
+const all=[[H,drawHero],[L,drawLight],[R,drawRing],[S,drawSwerve],[M,drawMeno]];
+if(!RM){let last=performance.now();const loop=n=>{const dt=Math.min(50,n-last);last=n;for(const [s,f] of all){if(s.vis){s.t+=dt;f(s,dt)}}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+else{for(const [s,f] of all){s.t=1500;f(s,0)}}
+}
+</script>
+</body>
+</html>
