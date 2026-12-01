@@ -116,3 +116,11 @@ table.t{width:100%;border-collapse:collapse;font-size:16px}
 @media(max-width:700px){.t thead{display:none}.t tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.t td{border:0;padding:3px 0}
  .t td[data-l]::before{content:attr(data-l);display:block;font:700 12px "Space Grotesk",sans-serif;color:var(--mute)}.t tr.sec{border:0}.t td.sym{white-space:normal}}
 .mfig{margin:0;padding:0;overflow:hidden}.mimg{background:#fff;display:flex;align-items:center;justify-content:center;padding:16px;height:240px}.mimg img{max-width:100%;max-height:100%;object-fit:contain}.mfig figcaption{padding:18px 20px 20px}.mfig p{font-size:16px;margin:0}
+/* bibliography */
+.bibl{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.bib{background:var(--bg);border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.5;max-width:none}
+.soft .bib{background:var(--bg)}.band:not(.soft) .bib{background:var(--soft)}
+.bib .by{font-weight:600}.bib .ve{color:var(--mute)}.bib .bn{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.bib .bl{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font:500 14px "Space Grotesk",sans-serif;align-items:center}
+.bib .bl a.get{background:var(--cob);color:#fff;text-decoration:none;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;border-radius:8px}
+.bib.nofile{opacity:.85}
