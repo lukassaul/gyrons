@@ -102,3 +102,4 @@ dt{font-weight:700;font-size:19px}dd{margin:4px 0 0;font-size:16px;color:var(--m
 @media(max-width:760px){.ph .wrap.split,.mem .wrap,.g2{grid-template-columns:minmax(0,1fr)}
  .paper{grid-template-columns:minmax(0,1fr)}.num{font-size:26px}.acts{flex-direction:row;flex-wrap:wrap;align-items:center}}
 @media(max-width:600px){body{font-size:16px}.ph p{font-size:17px}}
+.sim{display:block;width:100%;height:auto;aspect-ratio:1800/588;border-radius:14px;background:#fff;margin-top:18px}

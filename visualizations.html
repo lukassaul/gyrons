@@ -11,8 +11,18 @@
 <body>
 <main>
 <section class="band ph"><div class="wrap split">
- <div><h1>Visualizations</h1><p>Every picture on this page runs live in your browser. They are drawn to show the idea, not output from the research simulations. Those figures are in the papers and the code repositories.</p></div>
+ <div><h1>Visualizations</h1><p>Every picture on this page runs live in your browser. Most are drawn to show the idea. The first one below comes straight from the research simulations.</p></div>
  <div><div class="fig"><canvas data-viz="swarm" aria-label="Animation: swarm of spinning gyrons around two vortex cores"></canvas></div><div class="cap">The swarm. Move over it to stir the fluid.</div></div>
+</div></section>
+<section class="band soft"><div class="wrap">
+ <div class="lab">From the simulations</div>
+ <h2>A pressure wave hidden in the spins</h2>
+ <video class="sim" src="assets/media/kwave_gyrons_v10.mp4" poster="assets/media/kwave_gyrons_v10.jpg" controls loop muted playsinline preload="none"></video>
+ <div class="g2" style="margin-top:18px">
+  <p>A wave packet passes through the gyron vacuum from left to right. Each mark stands for a gyron. A dot is one seen end-on and a rod is one seen side-on (broadside). Orange means its spin is near zero; blue means it is spinning strongly.</p>
+  <p>Watch the crests: the side-on gyrons narrow their spread while the end-on ones take up the slack. The strip below plots the measured difference against the wave. Here the wave is not carried by the average spin, which stays flat (grey squares). It shows up only in how spin is shared between gyrons of different tilts (red dots).</p>
+ </div>
+ <p class="note">Simulation: kwave_gyrons v10. Amplitude is exaggerated for display.</p>
 </div></section>
 <section class="band"><div class="wrap">
  <div class="g2">
@@ -21,7 +31,7 @@
   <article class="card viz"><div class="fig"><canvas data-viz="swerve" aria-label="Two gyrons colliding and swerving"></canvas></div><div class="tx"><div class="lab">Collisions</div><h3>The swerve</h3><p>Two gyrons spinning opposite ways meet head-on and leave at an angle. Their spin turns part of the push into a sideways kick.</p></div></article>
   <article class="card viz"><div class="fig"><canvas data-viz="inclination" aria-label="Field of gyron tilts bending toward a central object"></canvas></div><div class="tx"><div class="lab">Gravity</div><h3>The tilt field</h3><p>Near a concentration of matter the gyrons' tilt, or inclination, bends toward it. In the model, gravity lives in this inclination field.</p></div></article>
  </div>
- <p class="note">More to come: rendered flow fields from the clinon simulations and pair-interaction plots from the papers.</p>
+ <p class="note">The pictures in this section are hand-drawn illustrations, not simulation output. More simulation movies are coming.</p>
 </div></section>
 </main>
 <script src="assets/site.js"></script>
