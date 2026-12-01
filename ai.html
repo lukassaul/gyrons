@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI assisted · gyron.org</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<section class="band ph"><div class="wrap"><h1>AI assisted exploration</h1><p>Much of this programme was developed in conversation with AI assistants. The prompts below let you do the same: load the model's context, vary its rules, and search for other subspace mechanics that might work as well or better. Treat every result as a lead to check, not a finding.</p></div></section>
+<section class="band"><div class="wrap">
+ <h2>How to use these</h2>
+ <ol class="steps">
+  <li>Open an AI assistant that can run code and read PDFs. Give it Paper I (and Paper III if you're working on forces).</li>
+  <li>Paste the <b>context prompt</b> first. It sets the vocabulary and the ground rules.</li>
+  <li>Then paste one exploration prompt and edit the bracketed parts to aim it.</li>
+  <li>Ask for code and plots, not just prose. Rerun anything interesting yourself, and send what survives as a <a href="https://github.com/lukassaul/gyrons/issues">GitHub issue</a>.</li>
+ </ol>
+
+ <div class="prompt"><div class="hd"><b>1 · Context prompt</b><button class="copy" data-for="p1">Copy</button></div><pre id="p1">You are helping me explore subspace kinetics, an analogue model in which the vacuum is a fluid of tiny spinning bodies called gyrons. Each gyron carries a 3D spin (angular momentum) and an inclination angle. Collisions are gyroscopic: contacts produce a sideways "swerve" (clinamen). The coarse-grained fluid is meant to reproduce Maxwell electromagnetism (electric ~ acceleration of the medium, magnetic ~ rotation/vorticity), with gravity and Madelung-type quantum behaviour carried by the inclination field. Particles are modelled as clinons: self-trapped ring vortices that hold a standing wave in a cavity they dig in the inclination field.
+
+Ground rules:
+- This is an analogue model, not established physics. Say plainly when something fails.
+- Any collision kernel or force, however strange, is acceptable if it reproduces the bulk fields and particles.
+- Prefer derivations and runnable code over narrative. State every assumption.
+- Write equations in LaTeX.
+
+The attached paper(s) define the model. Summarise the governing equations in five lines and wait for my next instruction.</pre></div>
+
+ <div class="prompt"><div class="hd"><b>2 · Vary the rules</b><button class="copy" data-for="p2">Copy</button></div><pre id="p2">Take the gyron model as defined above and change one ingredient: [e.g. the collision kernel's angular dependence / the pair force's range / the spin–inclination coupling / the vacuum temperature].
+
+1. Write the modified kinetic equation and its first two moment equations.
+2. Check which of these survive: wave speed independent of frequency, transverse polarisation, Gauss's law analogue, a stable ring-vortex solution.
+3. Write a short Python simulation (numpy only) that tests the most fragile of these, and plot the result.
+4. Give a verdict: better, worse, or different from the original, and why.</pre></div>
+
+ <div class="prompt"><div class="hd"><b>3 · Look for other subspace systems</b><button class="copy" data-for="p3">Copy</button></div><pre id="p3">Propose three alternative "subspace mechanics": microscopic systems that are different from spinning gyrons but might coarse-grain to the same field equations. Consider for example [rotors on a lattice / elastic micropolar media / phase-space (Fourier-dual) formulations / superfluid-like condensates].
+
+For each one:
+- State the microscopic degrees of freedom and their interaction rule.
+- Sketch how electromagnetism-like and gravity-like fields would emerge, and where you expect it to break.
+- Name one quantitative test that would tell it apart from the gyron model.
+Rank them by how much they would teach us, not by how likely they are to be true.</pre></div>
+
+ <div class="prompt"><div class="hd"><b>4 · Hunt for a stable clinon</b><button class="copy" data-for="p4">Copy</button></div><pre id="p4">Using the clinon picture (ring vortex with imposed circulation, standing wave trapped in an inclination cavity), set up a reduced model for a thin ring of radius R and core size a. Do not calibrate any parameter to the electron.
+
+1. Write the energy as a function of R and a, including flow, wave and cavity terms.
+2. Find stationary points, check their stability, and plot the energy landscape.
+3. Report whether the circulation or charge-like quantity is forced to take discrete values at stable points.</pre></div>
+ <p class="note">These prompts are a starting point. If you write a better one, add it to the repository.</p>
+</div></section>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualizations · gyron.org</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<section class="band ph"><div class="wrap split">
+ <div><h1>Visualizations</h1><p>Every picture on this page runs live in your browser. They are drawn to show the idea, not output from the research simulations. Those figures are in the papers and the code repositories.</p></div>
+ <div><div class="fig"><canvas data-viz="swarm" aria-label="Animation: swarm of spinning gyrons around two vortex cores"></canvas></div><div class="cap">The swarm. Move over it to stir the fluid.</div></div>
+</div></section>
+<section class="band"><div class="wrap">
+ <div class="g2">
+  <article class="card viz"><div class="fig"><canvas data-viz="light" aria-label="Spin wave pulse on a lattice"></canvas></div><div class="tx"><div class="lab">Light</div><h3>A spin wave</h3><p>A pulse of tilt runs along a lattice of gyrons. No gyron travels with it; each one leans and recovers. Coral marks the gyrons the pulse is passing through.</p></div></article>
+  <article class="card viz"><div class="fig"><canvas data-viz="ring" aria-label="Vortex ring with flow around its tube"></canvas></div><div class="tx"><div class="lab">Particles</div><h3>A clinon</h3><p>A vortex ring seen at an angle. Gyrons stream around the tube of the doughnut. The dashed line marks the ring's core.</p></div></article>
+  <article class="card viz"><div class="fig"><canvas data-viz="swerve" aria-label="Two gyrons colliding and swerving"></canvas></div><div class="tx"><div class="lab">Collisions</div><h3>The swerve</h3><p>Two gyrons spinning opposite ways meet head-on and leave at an angle. Their spin turns part of the push into a sideways kick.</p></div></article>
+  <article class="card viz"><div class="fig"><canvas data-viz="inclination" aria-label="Field of gyron tilts bending toward a central object"></canvas></div><div class="tx"><div class="lab">Gravity</div><h3>The tilt field</h3><p>Near a concentration of matter the gyrons' tilt, or inclination, bends toward it. In the model, gravity lives in this inclination field.</p></div></article>
+ </div>
+ <p class="note">More to come: rendered flow fields from the clinon simulations and pair-interaction plots from the papers.</p>
+</div></section>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>

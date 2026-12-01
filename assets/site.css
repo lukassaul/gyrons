@@ -1,0 +1,104 @@
+/* VOICE: curious, generous, honest about being a toy model; a public-science magazine, not a journal.
+   IDEA: a field guide to an invisible fluid — every page shows the thing moving.
+   PICTURE: live gyron swarms, waves and vortex rings drawn on canvas.
+   COLOUR and TYPE: cobalt field (dominant), white paper (support), coral (sharp accent); Space Grotesk titles, Source Serif body.
+   LAYOUT: sticky cobalt menu; each page opens with a cobalt band; paper and soft bands alternate below. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0a0e2a);--ink:light-dark(#0d1020,#eceefb);--mute:light-dark(#4a5070,#a6acd0);
+ --cob:light-dark(#2340d8,#18298f);--cobd:light-dark(#1a31ad,#0f1c6b);--soft:light-dark(#eef1ff,#121845);
+ --line:light-dark(#d7dcf5,#262e66);--cor:#ff5b3a;--hi:light-dark(#2340d8,#8ea0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,.lab,.btn,.tag,dt,.cap{font-family:"Space Grotesk",system-ui,sans-serif}
+h1,h2{line-height:1.05;text-wrap:balance;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(26px,3.4vw,40px)}
+h3{font-size:21px;margin:0 0 .35em;line-height:1.2}
+p,li{max-width:68ch}p{margin:0 0 1em}a{color:inherit;text-decoration-color:var(--cor);text-underline-offset:3px}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.soft{background:var(--soft)}
+.fig{position:relative;min-height:320px;background:var(--cobd);border-radius:16px;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scroll{overflow-x:auto}
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--cobd);color:#fff}
+.top .in{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px)}
+.brand{font:700 20px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none;min-height:44px}
+.brand svg{width:26px;height:26px}
+.top nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;font-size:15px;scrollbar-width:none}
+.top nav a{flex:none;text-decoration:none;padding:10px 11px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.top nav a:hover,.top nav a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+.top nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--cor)}
+@media(max-width:900px){.top .in{flex-wrap:wrap;gap:0}.top nav{margin-left:0;width:100%}}
+/* page head */
+.ph{background:var(--cob);color:#fff}
+.ph p{color:#e3e8ff;font-size:18px}
+.ph .wrap.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ph .fig{min-height:clamp(320px,40vw,500px);background:var(--cobd)}
+.cap{font-weight:500;font-size:14px;color:var(--mute);margin-top:10px}.ph .cap{color:#cdd5ff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;background:#fff;color:#1a31ad;border:0;cursor:pointer}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.btn.c{background:var(--cob);color:#fff}
+.btn:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.lab{font-size:13px;font-weight:700;color:var(--cor);margin-bottom:6px}
+/* grids & cards */
+.g2,.g3,.g4{display:grid;gap:clamp(16px,2.4vw,28px);margin-top:26px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.card{background:var(--soft);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.soft .card{background:var(--bg)}
+.card p{font-size:16px;margin:0 0 .6em}.card p:last-child{margin:0}
+.card.viz{padding:0;overflow:hidden}.card.viz .fig{border-radius:0;min-height:230px}.card.viz .tx{padding:20px 22px 22px}
+a.card{text-decoration:none;transition:transform .15s}a.card:hover{transform:translateY(-2px)}
+a.card h3::after{content:" →";color:var(--cor)}
+.path{border-top:5px solid var(--cor)}
+.path .t{font:700 14px "Space Grotesk",sans-serif;color:var(--mute);margin-bottom:8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.soft .tag{background:var(--bg)}
+.tag.sp{background:var(--cor);color:#fff}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+/* papers */
+.plist{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px}
+.paper{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:start;background:var(--bg);border-radius:16px;padding:22px}
+.num{font:700 38px/1 "Space Grotesk",sans-serif;color:var(--hi)}
+.paper p{font-size:16px;margin:.3em 0 0}.paper .who{color:var(--mute);font-size:15px}
+.acts{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.acts a,.acts span{font:700 14px "Space Grotesk",sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:var(--cob);color:#fff;text-decoration:none;white-space:nowrap}
+.acts span{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}
+/* lists */
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px 32px;margin:26px 0 0}
+dt{font-weight:700;font-size:19px}dd{margin:4px 0 0;font-size:16px;color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.steps li{counter-increment:s;padding-left:52px;position:relative;max-width:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--cob);color:#fff;font:700 16px/36px "Space Grotesk",sans-serif;text-align:center}
+.tl{list-style:none;margin:26px 0 0;padding:0;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 28px;max-width:none}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--cor)}
+.tl .yr{font:700 15px "Space Grotesk",sans-serif;color:var(--hi)}
+.tl p{margin:.2em 0 0;font-size:16px}
+/* prompts */
+.prompt{background:var(--bg);border-radius:14px;margin-top:14px;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--line)}
+.prompt .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--soft)}
+.prompt .hd b{font:700 15px "Space Grotesk",sans-serif}
+.prompt pre{margin:0;padding:16px;white-space:pre-wrap;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.copy{font:700 14px "Space Grotesk",sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--cob);color:#fff;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+/* archive */
+.arch{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.arch li{max-width:none}.arch a{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:10px;background:var(--bg);text-decoration:none}
+.arch a span:last-child{color:var(--mute);font-size:14px;white-space:nowrap}
+/* memorial */
+.mem{background:var(--cobd);color:#fff}
+.mem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.mem p{color:#dfe4ff}.mem .fig{min-height:240px;background:transparent}
+.mem blockquote{margin:0 0 1em;font-style:italic;font-size:20px;line-height:1.45;color:#fff;max-width:40ch}
+.foot{background:#070a1f;color:#a6acd0;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.foot a{color:#dfe4ff}
+@media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.ph .wrap.split,.mem .wrap,.g2{grid-template-columns:minmax(0,1fr)}
+ .paper{grid-template-columns:minmax(0,1fr)}.num{font-size:26px}.acts{flex-direction:row;flex-wrap:wrap;align-items:center}}
+@media(max-width:600px){body{font-size:16px}.ph p{font-size:17px}}
