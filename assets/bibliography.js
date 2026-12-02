@@ -2,6 +2,19 @@
 /* Bibliography for archive.html. To add a paper: add an entry to the right list.
    file: path within the site (gives a PDF/PS button); doi / arxiv / url: external links. */
 const BIB={
+ kinetic:[
+  {a:"F. B. Pidduck",y:1922,t:"The kinetic theory of a special type of rigid molecule",v:"Proceedings of the Royal Society A 101 (708), 101–112 (1922)",doi:"10.1098/rspa.1922.0028",n:"The perfectly rough sphere: the first kinetic theory with spin exchanged in collisions."},
+  {a:"C. F. Curtiss",y:1956,t:"Kinetic theory of nonspherical molecules",v:"Journal of Chemical Physics 24, 225–241 (1956)",doi:"10.1063/1.1742459"},
+  {a:"C. F. Curtiss and C. Muckenfuss",y:1957,t:"Kinetic theory of nonspherical molecules. II",v:"Journal of Chemical Physics 26, 1619–1636 (1957)",doi:"10.1063/1.1743595"},
+  {a:"C. Muckenfuss and C. F. Curtiss",y:1958,t:"Kinetic theory of nonspherical molecules. III",v:"Journal of Chemical Physics 29, 1257–1272 (1958)",doi:"10.1063/1.1744708"},
+  {a:"P. M. Livingston and C. F. Curtiss",y:1959,t:"Kinetic theory of nonspherical molecules. IV. Angular momentum transport coefficient",v:"Journal of Chemical Physics 31, 1643–1645 (1959)",doi:"10.1063/1.1730668"},
+  {a:"C. F. Curtiss and J. S. Dahler",y:1963,t:"Kinetic theory of nonspherical molecules. V",v:"Journal of Chemical Physics 38, 2352–2363 (1963)",doi:"10.1063/1.1733510",n:"Gives the Boltzmann equation for rigid, convex, nonspherical molecules: the Boltzmann–Curtiss equation."}
+ ],
+ analog:[
+  {a:"M. Visser",y:1998,t:"Acoustic black holes: horizons, ergospheres and Hawking radiation",v:"Classical and Quantum Gravity 15 (6), 1767–1791 (1998)",doi:"10.1088/0264-9381/15/6/024",arxiv:"gr-qc/9712010"},
+  {a:"G. E. Volovik",y:2003,t:"The Universe in a Helium Droplet",v:"Book, International Series of Monographs on Physics 117, Oxford University Press (2003)",doi:"10.1093/acprof:oso/9780199564842.001.0001",n:"Particles, gauge fields and Lorentz invariance as emergent properties of superfluid helium."},
+  {a:"C. Barceló, S. Liberati and M. Visser",y:2011,t:"Analogue gravity",v:"Living Reviews in Relativity 14, 3 (2011); first version 2005, expanded revision 2024",doi:"10.12942/lrr-2011-3",arxiv:"gr-qc/0505065"}
+ ],
  meno:[
   {a:"F. M. Meno",y:1991,t:"A Planck-length atomistic kinetic model of physical reality",v:"Physics Essays 4, 94 (1991)",file:"archive/meno/1996_meno_planck-length-atomistic-kinetic-model.pdf",n:"Archive copy: the author's typeset manuscript, 1996."},
   {a:"F. M. Meno",y:1994,t:"Electromagnetics as fluid mechanics",v:"Physics Essays 7 (4), 450–452 (1994)",url:"https://physicsessays.org/browse-journal-2/product/650-10-f-m-meno-electromagnetics-as-fluid-mechanics.html"},
