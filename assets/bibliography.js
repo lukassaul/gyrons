@@ -16,15 +16,16 @@ const BIB={
   {a:"C. Barceló, S. Liberati and M. Visser",y:2011,t:"Analogue gravity",v:"Living Reviews in Relativity 14, 3 (2011); first version 2005, expanded revision 2024",doi:"10.12942/lrr-2011-3",arxiv:"gr-qc/0505065"}
  ],
  meno:[
-  {a:"F. M. Meno",y:1991,t:"A Planck-length atomistic kinetic model of physical reality",v:"Physics Essays 4, 94 (1991)",file:"archive/meno/1996_meno_planck-length-atomistic-kinetic-model.pdf",n:"Archive copy: the author's typeset manuscript, 1996."},
-  {a:"F. M. Meno",y:1994,t:"Electromagnetics as fluid mechanics",v:"Physics Essays 7 (4), 450–452 (1994)",url:"https://physicsessays.org/browse-journal-2/product/650-10-f-m-meno-electromagnetics-as-fluid-mechanics.html"},
-  {a:"F. M. Meno",y:1995,t:"Article in Physics Essays (title to be confirmed)",v:"Physics Essays 8, 245 (1995)"},
+  {a:"F. M. Meno",y:1991,t:"A Planck-length atomistic kinetic model of physical reality",v:"Physics Essays 4 (1), 94 (1991)",file:"archive/meno/1991_meno_PE-4-1_planck-length-atomistic-kinetic-model.pdf",file2:"archive/meno/1996_meno_planck-length-atomistic-kinetic-model.pdf",file2l:"1996 manuscript"},
+  {a:"F. M. Meno",y:1994,t:"Electromagnetics as fluid mechanics",v:"Physics Essays 7 (4), 450–452 (1994)",file:"archive/meno/1994_meno_PE-7-4_electromagnetics-as-fluid-mechanics.pdf"},
+  {a:"F. M. Meno",y:1995,t:"Photons, electrons, and gravitation as aether dynamics",v:"Physics Essays 8 (2), 245 (1995)",file:"archive/meno/1995_meno_PE-8-2_photons-electrons-gravitation-aether-dynamics.pdf",n:"This copy has handwritten notes in the margin."},
   {a:"F. M. Meno",y:1996,t:"Aether, gyrons and the photon",v:"Unpublished manuscript (December 1996)",file:"archive/meno/1996_meno_aether-gyrons-and-the-photon.ps",n:"PostScript file; a PDF copy is to come."},
-  {a:"F. M. Meno",y:1997,t:"The photon as an aether wave and its quantized parameters",v:"Physics Essays (June 1997)"},
-  {a:"F. M. Meno",y:1998,t:"A smaller bang?",v:"Physics Essays (June 1998)"},
-  {a:"F. M. Meno",y:1998,t:"The photon and its dynamic structure",v:"Physics Essays (September 1998)"},
-  {a:"F. M. Meno and K. Awada",y:1998,t:"Galaxy size limit",v:"Physics Essays (December 1998)"},
-  {a:"F. M. Meno and K. Awada",y:1999,t:"Galaxy evolution",v:"Physics Essays (March 1999)"},
+  {a:"F. M. Meno",y:1997,t:"The photon as an aether wave and its quantized parameters",v:"Physics Essays 10 (2) (1997)",file:"archive/meno/1997_meno_PE-10-2_photon-as-an-aether-wave.pdf"},
+  {a:"F. M. Meno",y:1998,t:"Instantaneous spectrum",v:"Physics Essays 11 (1) (1998)",file:"archive/meno/1998_meno_PE-11-1_instantaneous-spectrum.pdf"},
+  {a:"F. M. Meno",y:1998,t:"A smaller bang?",v:"Physics Essays 11 (2) (1998)",file:"archive/meno/1998_meno_PE-11-2_a-smaller-bang.pdf",n:"This copy has handwritten notes in the margin."},
+  {a:"F. M. Meno",y:1998,t:"The photon and its dynamic structure",v:"Physics Essays 11 (3) (1998)",file:"archive/meno/1998_meno_PE-11-3_photon-and-its-dynamic-structure.pdf"},
+  {a:"F. M. Meno and K. Awada",y:1998,t:"Galaxy size limit",v:"Physics Essays 11 (4) (1998)",file:"archive/meno/1998_meno-awada_PE-11-4_galaxy-size-limit.pdf",n:"This copy has handwritten notes in the margin."},
+  {a:"F. M. Meno and K. Awada",y:1999,t:"Galaxy evolution",v:"Physics Essays 12 (1) (1999)",file:"archive/meno/1999_meno-awada_PE-12-1_galaxy-evolution.pdf",n:"This copy has handwritten notes in the margin; personal contact details have been removed."},
   {a:"F. M. Meno",y:2000,t:"Cats, Atoms, Gyrons, Aether, and the Universe: Something for Everyone",v:"Book, AEtherpress, Pittsburgh (2000)"},
   {a:"F. M. Meno",y:2003,t:"Physics and the Universe",v:"Web page, gyrons.net (archived July 2003)",file:"archive/meno/gyrons-net-2003/physics.html",kind:"Web page"}
  ],
@@ -53,6 +54,7 @@ for(const ol of document.querySelectorAll('[data-bib]')){
  ol.innerHTML=list.map(e=>{
   const links=[];
   if(e.file)links.push(`<a class="get" href="${esc(e.file)}">${esc(kind(e))}</a>`);
+  if(e.file2)links.push(`<a href="${esc(e.file2)}">${esc(e.file2l||'Copy')}</a>`);
   if(e.doi)links.push(`<a href="https://doi.org/${esc(e.doi)}">doi:${esc(e.doi)}</a>`);
   if(e.arxiv)links.push(`<a href="https://arxiv.org/abs/${esc(e.arxiv)}">arXiv:${esc(e.arxiv)}</a>`);
   if(e.url)links.push(`<a href="${esc(e.url)}">Link</a>`);
