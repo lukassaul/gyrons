@@ -4,7 +4,7 @@ const NAV=[["visualizations.html","Visualizations"],["papers.html","Papers"],["a
 const here=(location.pathname.split('/').pop()||'index.html');
 const logo='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M16 6 L16 26" stroke="#ff5b3a" stroke-width="3" stroke-linecap="round" transform="rotate(28 16 16)"/><circle cx="16" cy="16" r="3" fill="#fff"/></svg>';
 const hd=document.createElement('header');hd.className='top';
-hd.innerHTML=`<div class="in"><a class="brand" href="index.html">${logo}gyrons.org</a><nav aria-label="Main">${NAV.map(([h,l])=>`<a href="${h}"${h===here||(here==='archive.html'&&h==='papers.html')?' aria-current="page"':''}>${l}</a>`).join('')}</nav></div>`;
+hd.innerHTML=`<div class="in"><a class="brand" href="home.html">${logo}gyrons.org</a><nav aria-label="Main">${NAV.map(([h,l])=>`<a href="${h}"${h===here||(here==='archive.html'&&h==='papers.html')?' aria-current="page"':''}>${l}</a>`).join('')}</nav></div>`;
 document.body.prepend(hd);
 const ft=document.createElement('footer');ft.className='band foot';
 ft.innerHTML=`<div class="wrap"><span>gyrons.org · subspace kinetics · <a href="story.html">The long story</a> · <a href="archive.html">Archive</a> · <a href="https://github.com/lukassaul/gyrons">Source</a></span><span>Dedicated to Frank M. Meno</span></div>`;
