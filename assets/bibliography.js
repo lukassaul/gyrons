@@ -35,7 +35,8 @@ const BIB={
   {a:"L. A. Saul",y:2015,t:"Statistical models of light with an example in relativistic dynamics",v:"Electronic Journal of Theoretical Physics 12 (IYL15-34), 205–210 (2015)",file:"archive/papers/2015_saul_statistical-models-of-light_EJTP.pdf"},
   {a:"L. Saul",y:2026,t:"Electrogravitics IV: general relativity from kinetic subspace",v:"Preprint (October 2026)",file:"archive/papers/2026-10_saul_electrogravitics-IV_general-relativity-from-kinetic-subspace.pdf"},
   {a:"L. Saul",y:2026,t:"Helical breathing solitons on the Madelung surface of a quaternionic spin fluid",v:"Preprint (October 2026)",file:"archive/papers/2026-10_saul_helical-breathing-solitons-quaternionic-spin-fluid.pdf"},
-  {a:"L. Saul",y:2026,t:"An analog model of electromagnetism and gravity from a quaternionic spin fluid",v:"Preprint (November 2026)",file:"archive/papers/2026-11_saul_analog-model-em-and-gravity-quaternionic-spin-fluid.pdf"}
+  {a:"L. Saul",y:2026,t:"An analog model of electromagnetism and gravity from a quaternionic spin fluid",v:"Preprint (November 2026)",file:"archive/papers/2026-11_saul_analog-model-em-and-gravity-quaternionic-spin-fluid.pdf"},
+  {a:"L. Saul",y:2026,t:"Machine-checked derivations of field equations from the gyron-fluid analogue",v:"Preprint, Zenodo, v1 (December 2026)",doi:"10.5281/zenodo.24848325",url:"https://github.com/lukassaul/gyron-lean",n:"Lean 4 with Mathlib. The Link button opens the Lean source on GitHub."}
  ],
  kyriazi:[
   {a:"H. Kyriazi",y:2019,t:"A mechanical paradigm for the universe I. Atomistic explanation vs. spiritualistic description",v:"Self-published (2019), via ResearchGate and Academia.edu",url:"https://www.researchgate.net/profile/Harold-Kyriazi/research"},
