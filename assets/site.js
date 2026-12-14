@@ -1,4 +1,5 @@
 {
+try{localStorage.setItem('gyrons-visited','1')}catch(e){}
 /* ---- shared menu and footer: edit NAV to change the menu on every page ---- */
 const NAV=[["visualizations.html","Visualizations"],["papers.html","Papers"],["ai.html","AI assisted"],["predictions.html","Predictions"],["outreach.html","Outreach"],["classroom.html","Classroom"]];
 const here=(location.pathname.split('/').pop()||'index.html');
