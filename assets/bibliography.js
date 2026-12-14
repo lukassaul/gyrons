@@ -31,7 +31,7 @@ const BIB={
  ],
  saul:[
   {a:"L. A. Saul",y:2003,t:"Spin waves as metric in a kinetic space-time",v:"Physics Letters A 314, 472–478 (2003)",doi:"10.1016/S0375-9601(03)00947-2",arxiv:"gr-qc/0304063",file:"archive/papers/2003_saul_spin-waves-as-metric-in-a-kinetic-space-time.pdf"},
-  {a:"L. A. Saul",y:2004,t:"The dynamic space of general relativity in second atomization",v:"arXiv preprint (2004; revised 2005)",arxiv:"gr-qc/0405132",file:"archive/papers/2004_saul_dynamic-space-of-general-relativity-in-second-atomization.pdf"},
+  {a:"L. A. Saul",y:2004,t:"The dynamic space of general relativity in second atomization",v:"In General Relativity Research Trends, ed. A. Reimer, Horizons in World Physics 249, pp. 153–172 (Nova Publishers, 2005)",arxiv:"gr-qc/0405132",file:"archive/papers/2004_saul_dynamic-space-of-general-relativity-in-second-atomization.pdf"},
   {a:"L. A. Saul",y:2015,t:"Statistical models of light with an example in relativistic dynamics",v:"Electronic Journal of Theoretical Physics 12 (IYL15-34), 205–210 (2015)",file:"archive/papers/2015_saul_statistical-models-of-light_EJTP.pdf"},
   {a:"L. Saul",y:2026,t:"Electrogravitics IV: general relativity from kinetic subspace",v:"Preprint (October 2026)",file:"archive/papers/2026-10_saul_electrogravitics-IV_general-relativity-from-kinetic-subspace.pdf"},
   {a:"L. Saul",y:2026,t:"Helical breathing solitons on the Madelung surface of a quaternionic spin fluid",v:"Preprint (October 2026)",file:"archive/papers/2026-10_saul_helical-breathing-solitons-quaternionic-spin-fluid.pdf"},
